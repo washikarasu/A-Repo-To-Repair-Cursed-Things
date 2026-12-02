@@ -6,6 +6,7 @@ PROCESSING_SUBSYSTEM_DEF(circuit)
 	name = "Circuit"
 	init_order = INIT_ORDER_CIRCUIT
 	subsystem_flags = SS_NO_FIRE
+	stat_tag = "P_CIRCUIT"
 
 	var/cipherkey
 
@@ -95,7 +96,7 @@ PROCESSING_SUBSYSTEM_DEF(circuit)
 		/obj/item/implant/integrated_circuit,
 		/obj/item/clothing/under/circuitry,
 		/obj/item/clothing/gloves/circuitry,
-		/obj/item/clothing/gloves/ewatch,
+		/obj/item/clothing/gloves/ewatch/circuitry,
 		/obj/item/clothing/glasses/circuitry,
 		/obj/item/clothing/shoes/circuitry,
 		/obj/item/clothing/head/circuitry,

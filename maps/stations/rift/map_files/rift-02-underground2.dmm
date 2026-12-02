@@ -2496,9 +2496,8 @@
 /obj/effect/floor_decal/techfloor{
 	dir = 1
 	},
-/obj/machinery/power/apc/super/north_mount{
-	name = "north bump";
-	pixel_y = 24
+/obj/machinery/power/apc/large_cell/tier_2/north_mount{
+	name = "north bump"
 	},
 /obj/structure/cable/green{
 	icon_state = "0-2"
@@ -3430,7 +3429,7 @@
 /obj/effect/floor_decal/techfloor{
 	dir = 8
 	},
-/obj/machinery/power/apc/high,
+/obj/machinery/power/apc/large_cell,
 /obj/structure/cable/green{
 	icon_state = "0-2"
 	},
@@ -11483,14 +11482,10 @@
 /area/maintenance/atmos)
 "QQ" = (
 /obj/structure/table/reinforced,
-/obj/item/cell/device,
-/obj/item/cell/device,
-/obj/item/cell/high{
-	maxcharge = 15000
-	},
-/obj/item/cell/high{
-	maxcharge = 15000
-	},
+/obj/item/cell/basic/tier_2/small,
+/obj/item/cell/basic/tier_2/small,
+/obj/item/cell/basic/tier_3/medium,
+/obj/item/cell/basic/tier_3/medium,
 /turf/simulated/floor/tiled,
 /area/engineering/workshop)
 "QS" = (
@@ -11512,6 +11507,14 @@
 	},
 /turf/simulated/floor/carpet/bcarpet,
 /area/chapel/main)
+"QV" = (
+/obj/machinery/doorbell_chime{
+	name = "mining outpost doorbell chime";
+	id_tag = "miningoutpost";
+	desc = "A small, wall-mounted chime used to notify of someone outside the Surt mining outpost."
+	},
+/turf/simulated/wall/prepainted/cargo,
+/area/quartermaster/miningdock)
 "QX" = (
 /obj/effect/decal/remains/tajaran,
 /turf/simulated/floor/outdoors/snow/lythios43c,
@@ -33311,7 +33314,7 @@ Aq
 qR
 JW
 qR
-Aq
+QV
 Aq
 gJ
 rt

@@ -201,12 +201,8 @@
 /obj/item/toy/sword
 	name = "toy sword"
 	desc = "A cheap, plastic replica of an energy sword. Realistic sounds! Ages 8 and up. It can be recolored via Alt-Click."
-	icon = 'icons/obj/weapons.dmi'
+	icon = 'icons/items/melee/transforming.dmi'
 	icon_state = "esword"
-	item_icons = list(
-		SLOT_ID_LEFT_HAND = 'icons/mob/items/lefthand_melee.dmi',
-		SLOT_ID_RIGHT_HAND = 'icons/mob/items/righthand_melee.dmi',
-		)
 	var/active = 0
 	w_class = WEIGHT_CLASS_SMALL
 	attack_verb = list("attacked", "struck", "hit")
@@ -1630,13 +1626,13 @@
 
 /obj/item/checker
 	name = "Checker Piece"
-	icon = 'icons/mob/robots.dmi'
+	icon = 'icons/mob/robot/iconset/grounded_zoomba.dmi'
 	icon_state = "zoomba-combat-shield"
 	desc = "Some sort of novelty checker piece."
 
 /obj/item/checker/black
 	name = "Black Checker"
-	icon_state = "zoomba-standard"
+	icon_state = "standard"
 	desc = "A Novelty checker piece in the image of a noble standard zoomba."
 
 /obj/item/checker/blackking
@@ -1646,7 +1642,7 @@
 
 /obj/item/checker/red
 	name = "Red Checker"
-	icon_state = "zoomba-security"
+	icon_state = "security"
 	desc = "A Novelty checker piece in the image of a fierce security zoomba."
 
 /obj/item/checker/redking

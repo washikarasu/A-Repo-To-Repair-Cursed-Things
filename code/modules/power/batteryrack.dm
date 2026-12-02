@@ -8,6 +8,7 @@
 	output_level = 0
 	input_level_max = 0
 	output_level_max = 0
+	icon = 'icons/obj/power.dmi'
 	icon_state = "gsmes"
 	circuit = /obj/item/circuitboard/batteryrack
 	should_be_mapped = TRUE
@@ -33,7 +34,7 @@
 
 	var/C = 0
 	for(var/obj/item/cell/PC in component_parts)
-		C += PC.maxcharge
+		C += PC.max_charge
 		cells_amount++
 	capacity = KJ_TO_KWM(DYNAMIC_CELL_UNITS_TO_KJ(C))
 

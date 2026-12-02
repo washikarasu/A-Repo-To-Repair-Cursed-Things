@@ -24,11 +24,13 @@
 	base_color = "#373652"
 	blood_color = "#3c6d45"
 
+	reagent_tag = IS_SCORI
+
 	max_age = 200
 
 	galactic_language = FALSE
 	default_language = LANGUAGE_ID_SCORI
-	intrinsic_languages = list(LANGUAGE_ID_SCORI,LANGUAGE_ID_SIGN)
+	intrinsic_languages = list(LANGUAGE_ID_SCORI)
 	max_additional_languages = 0
 
 	species_flags = NO_MINOR_CUT
@@ -53,7 +55,7 @@
 	breath_type = GAS_ID_CARBON_DIOXIDE
 	exhale_type = GAS_ID_OXYGEN
 
-	heat_discomfort_level = T0C+20
+	heat_discomfort_level = T0C+80
 
 	warning_low_pressure = 10
 	safe_pressure = 18
@@ -66,3 +68,6 @@
 		/mob/living/carbon/human/proc/hide_wings,
 		/mob/living/carbon/human/proc/hide_tail
 		)
+
+/datum/species/scori/apply_survival_gear()
+	return

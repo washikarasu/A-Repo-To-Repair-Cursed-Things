@@ -373,7 +373,7 @@
 /datum/reagent/toxin/plantbgone/on_touch_obj(obj/target, remaining, allocated, data)
 	. = ..()
 	var/obj/O = target
-	if(istype(O, /obj/effect/plant))
+	if(istype(O, /obj/structure/plant))
 		qdel(O)
 	else if(istype(O, /obj/structure/alien/weeds))
 		var/obj/structure/alien/weeds/alien_weeds = O
@@ -677,22 +677,8 @@
 		if(H.species.get_species_id() != SPECIES_ID_PROMETHEAN)
 			to_chat(M, "<span class='danger'>Your flesh rapidly mutates!</span>")
 
-			var/list/backup_implants = list()
-			for(var/obj/item/organ/I in H.organs)
-				for(var/obj/item/implant/backup/BI in I.contents)
-					backup_implants += BI
-			if(backup_implants.len)
-				for(var/obj/item/implant/backup/BI in backup_implants)
-					BI.forceMove(src)
-
 			H.set_species(/datum/species/shapeshifter/promethean)
 			H.shapeshifter_set_colour("#05FF9B") //They can still change their color.
-
-			if(backup_implants.len)
-				var/obj/item/organ/external/torso = H.get_organ(BP_TORSO)
-				for(var/obj/item/implant/backup/BI in backup_implants)
-					BI.forceMove(torso)
-					torso.implants += BI
 
 
 /datum/reagent/soporific
@@ -1081,6 +1067,9 @@
  * Now scannable! Removed with shockchems!
  */
 
+/datum/reagent/nanite
+	abstract_type = /datum/reagent/nanite
+
 /datum/reagent/nanite/shredding
 	name = "Shredding Nanites"
 	id = "shredding_nanites"
@@ -1101,6 +1090,14 @@
 /datum/reagent/nanite/shredding/legacy_affect_ingest(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism) //Now they can be used in chemsmoke (Nanite Kill Clouds)
 	M.adjustBruteLoss(40 * removed)
 	M.adjustOxyLoss(40 * removed)
+
+/datum/reagent/nanite/shredding/fast
+	id = "fast_shredding_nanites"
+	metabolism_rate = 0.3
+
+/datum/reagent/nanite/shredding/fast/legacy_affect_blood(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
+	M.adjustBruteLoss(2 * removed)
+	M.adjustOxyLoss(4 * removed)
 
 /datum/reagent/nanite/irradiated
 	name = "Irradiated Nanites"
@@ -1127,6 +1124,10 @@
 	radiation_pulse(M, RAD_INTENSITY_CHEM_IRRADIATED_NANITES)
 	M.rad_act(RAD_INTENSITY_CHEM_IRRADIATED_NANITES_SELF)
 
+/datum/reagent/nanite/irradiated/fast
+	id = "fast_irradiated_nanites"
+	metabolism_rate = 0.3
+
 /datum/reagent/nanite/neurophage
 	name = "Neurophage Nanites"
 	id = "neurophage_nanites"
@@ -1150,6 +1151,16 @@
 /datum/reagent/nanite/neurophage/legacy_affect_ingest(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
 	M.adjustBrainLoss(20 * removed)
 	M.adjustBruteLoss(20 * removed)
+	M.ingested?.remove_reagent(/datum/reagent/alkysine, removed * 10)
+	M.bloodstr?.remove_reagent(/datum/reagent/alkysine, removed * 10)
+
+/datum/reagent/nanite/neurophage/fast
+	id = "fast_neurophage_nanites"
+	metabolism_rate = 0.3
+
+/datum/reagent/nanite/neurophage/fast/legacy_affect_blood(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
+	M.adjustBrainLoss(2 * removed)	// Alkysine can outheal it, however since mrate is so slow you need 5 times the Alky to fully heal through it
+	M.adjustBruteLoss(5 * removed)
 	M.ingested?.remove_reagent(/datum/reagent/alkysine, removed * 10)
 	M.bloodstr?.remove_reagent(/datum/reagent/alkysine, removed * 10)
 
@@ -1233,54 +1244,6 @@
 
 /datum/reagent/lessershock/legacy_affect_touch(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
 	M.electrocute(0, 5 * removed, 0, ELECTROCUTE_ACT_FLAG_INTERNAL, null)
-
-/datum/reagent/asbestos //asbestos removal handled in under datum/reagent/respirodaxon
-	name = "Asbestos"
-	id = "asbestos"
-	description = "A silicate made of packed fibrils. Renowned for its insulative properties and for getting permanently stuck in the lungs when inhaled as a powder."
-	taste_description = "sharp dust"
-	reagent_state = REAGENT_SOLID
-	color = "#d8d6d6"
-	metabolism_rate = 0.01 // Does not leave your system easily
-	mrate_static = TRUE
-	reagent_filter_flags = REAGENT_FILTER_NO_COMMON_BIOANALYSIS
-	overdose = 10
-
-/datum/reagent/asbestos/legacy_affect_blood(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
-	M.ingested.add_reagent(/datum/reagent/asbestos, 0.02) //No idea what to do with injected asbestos I will simply say it goes to your lungs faster.
-
-/datum/reagent/asbestos/legacy_affect_ingest(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
-	var/mob/living/carbon/human/H = M
-	if(prob(2))
-		M.emote("cough")
-		M.adjustOxyLoss(5)
-	if(istype(H))
-		if(prob(1))
-			H.asbestos_lung()
-
-/datum/reagent/asbestos/legacy_affect_overdose(mob/living/carbon/M, alien, removed, datum/reagent_metabolism/metabolism)
-	. = ..()
-	var/mob/living/carbon/human/H = M
-	if(prob(4))
-		M.emote("cough")
-		M.adjustOxyLoss(10)
-	if(istype(H))
-		if(prob(1))
-			H.asbestos_lung()
-
-/datum/reagent/asbestos/on_touch_turf(turf/target, remaining, allocated, data)
-	. = ..()
-	var/turf/T = target
-	if(allocated >= 20)
-		var/location = T
-		var/datum/effect_system/smoke_spread/chem/S = new /datum/effect_system/smoke_spread/chem
-		S.attach(location)
-		var/datum/reagent_holder/copy_holder = new
-		copy_holder.add_reagent(id, allocated)
-		S.set_up(copy_holder, allocated * 0.05, 0, location) //This ghetto smoke solution is 1/8th as effecient as chemsmoke
-		playsound(location, 'sound/effects/smoke.ogg', 50, 1, -3)
-		spawn(0)
-			S.start()
 
 /datum/reagent/polonium
 	name = "Polonium-210"
